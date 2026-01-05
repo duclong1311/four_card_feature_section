@@ -1,0 +1,14 @@
+{
+  "name": "four-card-feature-section",
+  "version": "1.0.0",
+  "description": "Frontend Mentor Challenge",
+  "scripts": {
+    "sass:build": "sass styles.scss styles.css",
+    "sass:watch": "sass --watch styles.scss:styles.css",
+    "sass:prod": "sass styles.scss styles.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.69.0"
+  },
+  "dependencies": {}
+}

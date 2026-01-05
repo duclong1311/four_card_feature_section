@@ -1,0 +1,247 @@
+@import './global.scss';
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;600&display=swap');
+
+$color-neutral-grey-300: hsl(229, 6%, 66%);  // Grayish Blue (description text)
+$color-neutral-grey-100: hsl(0, 0%, 98%);    // Very Light Gray (background)
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family-primary;
+  font-size: $font-size-body;
+  font-weight: $font-weight-regular;
+  background-color: $color-neutral-grey-100;
+  color: $color-neutral-grey-300;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  line-height: 1.6;
+}
+
+// ============================================
+// Container
+// ============================================
+.container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+// ============================================
+// Header Section
+// ============================================
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+  max-width: 550px;
+  margin-left: auto;
+  margin-right: auto;
+
+  &__title {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    &--light {
+      font-weight: $font-weight-light;
+      color: $color-neutral-grey-500;
+    }
+
+    &--bold {
+      font-weight: $font-weight-semibold;
+      color: $color-neutral-grey-500;
+    }
+  }
+
+  &__description {
+    font-size: 1rem;
+    color: $color-neutral-grey-300;
+  }
+}
+
+// ============================================
+// Cards Grid Layout
+// ============================================
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, auto);
+  gap: 2rem;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+// ============================================
+// Card Component
+// ============================================
+.card {
+  background-color: $color-neutral-white;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.15);
+  border-top: 4px solid;
+  position: relative;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+  }
+
+  // Grid positioning for special layout
+  &:nth-child(1) { // Supervisor - Left Middle
+    grid-column: 1;
+    grid-row: 2 / 4;
+    align-self: center;
+  }
+
+  &:nth-child(2) { // Team Builder - Center Top
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  &:nth-child(3) { // Karma - Center Bottom
+    grid-column: 2;
+    grid-row: 3 / 5;
+  }
+
+  &:nth-child(4) { // Calculator - Right Middle
+    grid-column: 3;
+    grid-row: 2 / 4;
+    align-self: center;
+  }
+
+  // Card Border Colors (sử dụng biến từ global.scss)
+  &--cyan {
+    border-top-color: $color-primary-cyan;
+  }
+
+  &--red {
+    border-top-color: $color-primary-red;
+  }
+
+  &--orange {
+    border-top-color: $color-primary-orange;
+  }
+
+  &--blue {
+    border-top-color: $color-primary-blue;
+  }
+
+  // Card Content
+  &__title {
+    font-size: 1.375rem;
+    font-weight: $font-weight-semibold;
+    color: $color-neutral-grey-500;
+    margin-bottom: 0.75rem;
+  }
+
+  &__description {
+    font-size: 0.875rem;
+    color: $color-neutral-grey-300;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    flex-grow: 1;
+  }
+
+  &__icon {
+    width: 64px;
+    height: 64px;
+    margin-left: auto;
+    display: block;
+  }
+}
+
+// ============================================
+// Footer
+// ============================================
+.attribution {
+  margin-top: 3rem;
+  font-size: 11px;
+  text-align: center;
+  color: $color-neutral-grey-300;
+
+  a {
+    color: $color-primary-blue;
+    text-decoration: none;
+    transition: color 0.3s;
+
+    &:hover {
+      color: $color-neutral-grey-500;
+    }
+  }
+}
+
+// ============================================
+// Responsive Design
+// ============================================
+
+// Tablet & Mobile
+@media screen and (max-width: 1024px) {
+  .header__title {
+    font-size: 1.875rem;
+  }
+  
+  .cards-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    max-width: 400px;
+  }
+  
+  .card {
+    min-height: 220px;
+
+    // Reset grid positioning for mobile
+    &:nth-child(1),
+    &:nth-child(2),
+    &:nth-child(3),
+    &:nth-child(4) {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+}
+
+// Mobile
+@media screen and (max-width: $breakpoint-mobile) {
+  body {
+    padding: 1.5rem;
+  }
+  
+  .header {
+    margin-bottom: 3rem;
+
+    &__title {
+      font-size: 1.5rem;
+    }
+
+    &__description {
+      font-size: 0.9375rem;
+    }
+  }
+  
+  .card {
+    padding: 1.75rem;
+
+    &__title {
+      font-size: 1.25rem;
+    }
+
+    &__icon {
+      width: 56px;
+      height: 56px;
+    }
+  }
+}
